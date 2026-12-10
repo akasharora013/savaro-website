@@ -161,7 +161,12 @@
       </div>
       <div>{{figure:elephant}}<div class="label-sm" style="margin-top:8px">24 / 24 PIECES PLACED</div></div>
     </div>
-    <div class="results">
+    <div class="periods" role="tablist" aria-label="Choose a month">
+      <button type="button" role="tab" class="period is-on" aria-selected="true" data-period="sep">Sep 2026</button>
+      <button type="button" role="tab" class="period" aria-selected="false" data-period="oct">Oct 2026</button>
+      <button type="button" role="tab" class="period" aria-selected="false" data-period="nov">Nov 2026</button>
+    </div>
+    <div class="results" data-panel="sep" role="tabpanel" aria-label="September 2026">
       <div class="score" data-drop style="--d:1">
         <span class="label-sm">ROAS · Meta · Sep 2026</span>
         <span class="score-xl" data-count="4.38">0.00</span>
@@ -181,7 +186,68 @@
         <p class="score__note">A womenswear brand, one broad acquisition campaign, September 2026. 13 purchases at 1.97, so it was switched off. <b>The account closed the month at 3.81 on 80 purchases.</b></p>
       </div>
     </div>
+    <div class="results" data-panel="oct" role="tabpanel" aria-label="October 2026" hidden>
+      <div class="score score--soon">
+        <span class="label-sm">ROAS · October 2026</span>
+        <span class="score-xl">-.--</span>
+        <span class="tag">Soon</span>
+        <p class="score__note">October 2026 result: brand type, window, purchases and purchase value go here.</p>
+      </div>
+      <div class="score score--soon">
+        <span class="label-sm">ROAS · October 2026</span>
+        <span class="score-xl">-.--</span>
+        <span class="tag">Soon</span>
+        <p class="score__note">October 2026 result: brand type, window, purchases and purchase value go here.</p>
+      </div>
+      <div class="score score--soon">
+        <span class="label-sm">ROAS · October 2026</span>
+        <span class="score-xl">-.--</span>
+        <span class="tag">Soon</span>
+        <p class="score__note">October 2026 result: brand type, window, purchases and purchase value go here.</p>
+      </div>
+    </div>
+    <div class="results" data-panel="nov" role="tabpanel" aria-label="November 2026" hidden>
+      <div class="score score--soon">
+        <span class="label-sm">ROAS · November 2026</span>
+        <span class="score-xl">-.--</span>
+        <span class="tag">Soon</span>
+        <p class="score__note">November 2026 result: brand type, window, purchases and purchase value go here.</p>
+      </div>
+      <div class="score score--soon">
+        <span class="label-sm">ROAS · November 2026</span>
+        <span class="score-xl">-.--</span>
+        <span class="tag">Soon</span>
+        <p class="score__note">November 2026 result: brand type, window, purchases and purchase value go here.</p>
+      </div>
+      <div class="score score--soon">
+        <span class="label-sm">ROAS · November 2026</span>
+        <span class="score-xl">-.--</span>
+        <span class="tag">Soon</span>
+        <p class="score__note">November 2026 result: brand type, window, purchases and purchase value go here.</p>
+      </div>
+    </div>
     <p class="small" style="margin-top:16px">As reported in Meta Ads Manager for the dates shown. Client names withheld.</p>
+
+    <div class="receipts">
+      <div class="split" style="align-items:end">
+        <h3 class="display-md" data-reveal>The receipts.</h3>
+        <p>Straight from the dashboards, with dates, never retouched. Client names are blurred, the numbers are not.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter screenshots" data-filter="receipts">
+        <button type="button" class="chip is-on" data-kind="all">All</button>
+        <button type="button" class="chip" data-kind="meta">Meta Ads Manager</button>
+        <button type="button" class="chip" data-kind="google">Google Ads</button>
+        <button type="button" class="chip" data-kind="shopify">Shopify analytics</button>
+      </div>
+      <div class="gallery gallery--wide" data-gallery="receipts">
+        <figure class="tile" data-kind="meta"><div class="ph" style="aspect-ratio:16/10"><span class="dots"></span><span class="tag">Meta screenshot</span></div><figcaption><span class="label-sm">Meta · Sep 2026</span>Account overview, 1 to 30 September</figcaption></figure>
+        <figure class="tile" data-kind="meta"><div class="ph" style="aspect-ratio:16/10"><span class="dots"></span><span class="tag">Meta screenshot</span></div><figcaption><span class="label-sm">Meta · Oct 2026</span>Campaign breakdown</figcaption></figure>
+        <figure class="tile" data-kind="google"><div class="ph" style="aspect-ratio:16/10"><span class="dots"></span><span class="tag">Google Ads screenshot</span></div><figcaption><span class="label-sm">Google Ads · 2026</span>Search and Shopping results</figcaption></figure>
+        <figure class="tile" data-kind="google"><div class="ph" style="aspect-ratio:16/10"><span class="dots"></span><span class="tag">Google Ads screenshot</span></div><figcaption><span class="label-sm">Google Ads · 2026</span>Performance Max</figcaption></figure>
+        <figure class="tile" data-kind="shopify"><div class="ph" style="aspect-ratio:16/10"><span class="dots"></span><span class="tag">Shopify screenshot</span></div><figcaption><span class="label-sm">Shopify · 2026</span>Sales over time</figcaption></figure>
+        <figure class="tile" data-kind="shopify"><div class="ph" style="aspect-ratio:16/10"><span class="dots"></span><span class="tag">Shopify screenshot</span></div><figcaption><span class="label-sm">Shopify · 2026</span>Conversion rate and sessions</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -195,14 +261,51 @@
       <div class="client"><img src="assets/img/clients/client-4.png" alt="Client logo" loading="lazy"></div>
       <div class="client"><img src="assets/img/clients/libhachi.png" alt="Libhachi" loading="lazy"></div>
       <div class="client"><img src="assets/img/clients/the-202-cafe.png" alt="The 202 Cafe and Kitchen" loading="lazy"></div>
+      <div class="client client--soon"><span class="label-sm">Logo 07</span></div>
+      <div class="client client--soon"><span class="label-sm">Logo 08</span></div>
+      <div class="client client--soon"><span class="label-sm">Logo 09</span></div>
+      <div class="client client--soon"><span class="label-sm">Logo 10</span></div>
+      <div class="client client--soon"><span class="label-sm">Logo 11</span></div>
+      <div class="client client--soon"><span class="label-sm">Logo 12</span></div>
     </div>
   </div>
 </section>
 
-<!-- LEVEL 06 · PLAY -->
+<!-- LEVEL 06 · THE WORK -->
+<section class="band paper" id="work" data-level="The work">
+  <div class="wrap">
+    <span class="tag" data-drop>Level 06</span>
+    <div class="split" style="margin-top:24px;align-items:end">
+      <h2 class="display-lg" data-reveal>Made in the lab.</h2>
+      <p class="lead">Reels, statics, motion and brand work we've shipped for clients. Each one was made to move a number, and most of them did.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter work" data-filter="work">
+      <button type="button" class="chip is-on" data-kind="all">All</button>
+      <button type="button" class="chip" data-kind="reel">Reels</button>
+      <button type="button" class="chip" data-kind="static">Statics</button>
+      <button type="button" class="chip" data-kind="motion">Motion</button>
+      <button type="button" class="chip" data-kind="brand">Branding</button>
+    </div>
+    <div class="gallery gallery--work" data-gallery="work">
+      <figure class="tile tile--reel" data-kind="reel"><div class="ph" style="aspect-ratio:9/16"><span class="dots"></span><span class="tag">Reel 01</span></div><figcaption><span class="label-sm">Reel</span>Brand · Reel</figcaption></figure>
+      <figure class="tile tile--static" data-kind="static"><div class="ph" style="aspect-ratio:4/5"><span class="dots"></span><span class="tag">Static 02</span></div><figcaption><span class="label-sm">Static</span>Brand · Static</figcaption></figure>
+      <figure class="tile tile--reel" data-kind="reel"><div class="ph" style="aspect-ratio:9/16"><span class="dots"></span><span class="tag">Reel 03</span></div><figcaption><span class="label-sm">Reel</span>Brand · Reel</figcaption></figure>
+      <figure class="tile tile--motion" data-kind="motion"><div class="ph" style="aspect-ratio:1/1"><span class="dots"></span><span class="tag">Motion 04</span></div><figcaption><span class="label-sm">Motion</span>Brand · Motion</figcaption></figure>
+      <figure class="tile tile--static" data-kind="static"><div class="ph" style="aspect-ratio:4/5"><span class="dots"></span><span class="tag">Static 05</span></div><figcaption><span class="label-sm">Static</span>Brand · Carousel</figcaption></figure>
+      <figure class="tile tile--brand" data-kind="brand"><div class="ph" style="aspect-ratio:1/1"><span class="dots"></span><span class="tag">Branding 06</span></div><figcaption><span class="label-sm">Branding</span>Brand · Identity</figcaption></figure>
+      <figure class="tile tile--reel" data-kind="reel"><div class="ph" style="aspect-ratio:9/16"><span class="dots"></span><span class="tag">Reel 07</span></div><figcaption><span class="label-sm">Reel</span>Brand · Reel</figcaption></figure>
+      <figure class="tile tile--static" data-kind="static"><div class="ph" style="aspect-ratio:4/5"><span class="dots"></span><span class="tag">Static 08</span></div><figcaption><span class="label-sm">Static</span>Brand · Static</figcaption></figure>
+      <figure class="tile tile--motion" data-kind="motion"><div class="ph" style="aspect-ratio:1/1"><span class="dots"></span><span class="tag">Motion 09</span></div><figcaption><span class="label-sm">Motion</span>Brand · Motion</figcaption></figure>
+      <figure class="tile tile--brand" data-kind="brand"><div class="ph" style="aspect-ratio:1/1"><span class="dots"></span><span class="tag">Branding 10</span></div><figcaption><span class="label-sm">Branding</span>Brand · Packaging</figcaption></figure>
+    </div>
+    <p class="small" style="margin-top:24px">Tap any piece to see it bigger. Reels play when they scroll into view, with the sound off.</p>
+  </div>
+</section>
+
+<!-- LEVEL 07 · PLAY -->
 <section class="band arcade" id="play" data-level="Play">
   <div class="wrap">
-    <span class="tag tag--move" data-drop>Level 06 · Bonus</span>
+    <span class="tag tag--move" data-drop>Level 07 · Bonus</span>
     <div class="split" style="margin-top:24px;align-items:end">
       <h2 class="display-lg" data-reveal>Conversion Run.</h2>
       <p class="lead">You're the founder. Jump the ad fatigue, the CPM spikes and the ghosting. Every blue block you grab is a conversion. Your ROAS is on the board.</p>
@@ -246,10 +349,10 @@
   </div>
 </section>
 
-<!-- LEVEL 07 · ABOUT -->
+<!-- LEVEL 08 · ABOUT -->
 <section class="band paper" id="about" data-level="About">
   <div class="wrap">
-    <span class="tag" data-drop>Level 07</span>
+    <span class="tag" data-drop>Level 08</span>
     <div class="split--wide split" style="margin-top:24px">
       <div class="stack-lg">
         <h2 class="display-lg" data-reveal>Someone's hands are on the knife. You should know whose.</h2>
@@ -269,11 +372,11 @@
       <div class="team">
         <div class="member" data-drop style="--d:1"><span class="member__n">Akash</span><span class="small">Founder</span></div>
         <div class="member" data-drop style="--d:2"><span class="member__n">Krish Choudhary</span><span class="small">Performance marketing</span></div>
-        <div class="member" data-drop style="--d:3"><span class="member__n">Carry</span><span class="small">Social media strategist</span></div>
-        <div class="member" data-drop style="--d:4"><span class="member__n">Yashpal</span><span class="small">Full stack developer</span></div>
+        <div class="member" data-drop style="--d:3"><span class="member__n">Avni Sharma</span><span class="small">Social media strategist</span></div>
+        <div class="member" data-drop style="--d:4"><span class="member__n">Yashpal Singh</span><span class="small">Full stack developer</span></div>
         <div class="member" data-drop style="--d:5"><span class="member__n">Yash Verma</span><span class="small">Cameraperson and DOP</span></div>
         <div class="member" data-drop style="--d:6"><span class="member__n">Abhishek Sharma</span><span class="small">Cameraperson</span></div>
-        <div class="member" data-drop style="--d:7"><span class="member__n">Sanjana</span><span class="small">HR</span></div>
+        <div class="member" data-drop style="--d:7"><span class="member__n">Sanjana Bhasin</span><span class="small">HR</span></div>
       </div>
     </div>
   </div>
@@ -291,11 +394,11 @@
   <button class="petal" data-petal="3" style="left:3%;top:32px" aria-label="Hidden lotus petal"><svg viewBox="0 0 24 24"><path d="M0 0h8v8H0zM8 0h8v8H8zM0 8h8v8H8zM8 8h8v8H8zM0 16h8v8H0z"/></svg></button>
 </section>
 
-<!-- LEVEL 08 · CONTACT -->
+<!-- LEVEL 09 · CONTACT -->
 <section class="band paper" id="contact" data-level="Contact">
   <div class="wrap contact">
     <div class="stack-lg">
-      <span class="tag" data-drop>Level 08 · Final</span>
+      <span class="tag" data-drop>Level 09 · Final</span>
       <h2 class="display-lg" data-reveal>We don't do finished.</h2>
       <p class="lead">Start with a diagnosis. I look at the account, show you what I'm seeing, tell you what I'd do, and name what would make me stop.</p>
       <div class="ways">
@@ -340,6 +443,7 @@
 
 </main>
 {{footer}}
+<dialog class="lightbox" aria-label="Enlarged view"><button type="button" class="lightbox__x" aria-label="Close">Close</button><div class="lightbox__body"></div><p class="lightbox__cap small"></p></dialog>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/game.js" defer></script>
 </body>

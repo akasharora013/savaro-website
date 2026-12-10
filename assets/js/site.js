@@ -145,7 +145,7 @@
     else {
       var onScroll = function () {
         var box = $('.loop__steps').getBoundingClientRect(), vh = window.innerHeight;
-        var p = (vh * 0.6 - box.top) / (box.height - vh * 0.2);
+        var p = (vh * 0.55 - box.top) / Math.max(1, box.height - vh * 0.45);
         renderPeacock(Math.max(0, Math.min(1, p)));
         steps.forEach(function (s) { var r = s.getBoundingClientRect(); s.classList.toggle('is-on', r.top < vh * 0.6); });
       };
@@ -242,7 +242,7 @@
     if (!seen[i]) {
       seen[i] = true;
       if (i > 0) { addXP(100); }
-      if (i === levels.length - 1) toast('Level 08 reached', 'You made it to the end. Now say hello.');
+      if (i === levels.length - 1) toast('Level ' + pad(levels.length, 2) + ' reached', 'You made it to the end. Now say hello.');
     }
     var id = levels[i].id;
     links.forEach(function (a) { a.classList.toggle('is-active', id && a.getAttribute('href') === '/#' + id); });
@@ -272,6 +272,72 @@
       else toast('Lotus complete', 'You found all five petals. Message us "LOTUS" on WhatsApp and we will know you looked closely.');
     });
   });
+
+
+  /* ---------- Month tabs on results ---------- */
+  var periods = $$('[data-period]');
+  periods.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-period');
+      periods.forEach(function (o) { var on = o === b; o.classList.toggle('is-on', on); o.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      $$('[data-panel]').forEach(function (p) {
+        var show = p.getAttribute('data-panel') === key;
+        p.hidden = !show;
+        if (show) $$('[data-count]', p).forEach(function (el) { el.textContent = parseFloat(el.getAttribute('data-count')).toFixed((el.getAttribute('data-count').split('.')[1] || '').length); });
+      });
+    });
+  });
+
+  /* ---------- Gallery filters ---------- */
+  $$('[data-filter]').forEach(function (group) {
+    var gallery = $('[data-gallery="' + group.getAttribute('data-filter') + '"]');
+    if (!gallery) return;
+    $$('.chip', group).forEach(function (chip) {
+      chip.setAttribute('aria-pressed', chip.classList.contains('is-on') ? 'true' : 'false');
+      chip.addEventListener('click', function () {
+        var kind = chip.getAttribute('data-kind');
+        $$('.chip', group).forEach(function (c) { var on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        $$('.tile', gallery).forEach(function (t, i) {
+          var show = kind === 'all' || t.getAttribute('data-kind') === kind;
+          t.hidden = !show;
+          if (show && !reduce) { t.classList.remove('is-in'); t.setAttribute('data-drop', ''); t.style.setProperty('--d', i % 6); requestAnimationFrame(function () { t.classList.add('is-in'); }); }
+        });
+      });
+    });
+  });
+
+  /* ---------- Reels play only while on screen, muted ---------- */
+  var vids = $$('.tile video');
+  if (vids.length && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !reduce) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); } else e.target.pause(); });
+    }, { threshold: 0.5 });
+    vids.forEach(function (v) { v.muted = true; v.playsInline = true; v.loop = true; vio.observe(v); });
+  }
+
+  /* ---------- Lightbox for real images and videos ---------- */
+  var lb = $('.lightbox');
+  if (lb && lb.showModal) {
+    var lbBody = $('.lightbox__body', lb), lbCap = $('.lightbox__cap', lb);
+    $$('.tile').forEach(function (t) {
+      t.setAttribute('tabindex', '0');
+      var open = function () {
+        var media = $('img,video', t);
+        if (!media) return; // placeholders stay put
+        lbBody.innerHTML = '';
+        var copy = media.cloneNode(true);
+        if (copy.tagName === 'VIDEO') { copy.controls = true; copy.muted = false; copy.autoplay = true; }
+        lbBody.appendChild(copy);
+        lbCap.textContent = ($('figcaption', t) || {}).textContent || '';
+        lb.showModal();
+      };
+      t.addEventListener('click', open);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    $('.lightbox__x', lb).addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener('close', function () { lbBody.innerHTML = ''; });
+  }
 
   /* ---------- Contact form (Netlify Forms) ---------- */
   var form = $('form.form');

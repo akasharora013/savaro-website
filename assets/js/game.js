@@ -5,7 +5,17 @@
   var root = document.querySelector('#play .game');
   if (!root) return;
   var canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
-  var W = canvas.width, H = canvas.height, B = 12, GROUND = H - 48;
+  var W, H, B = 12, GROUND;
+  var touch = window.matchMedia('(pointer: coarse)').matches;
+  function fit() {
+    var narrow = root.clientWidth < 700;
+    var w = narrow ? 600 : 960, h = narrow ? 420 : 300;
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    W = canvas.width; H = canvas.height; GROUND = H - 48;
+    if (runner && runner.onGround) runner.y = GROUND - runner.h;
+  }
+  fit();
   var INK = '#FFFCFA', MUTED = '#A8A29A', DOT = '#6E6E6E', LINE = '#2E2E2E', BLUE = '#5B7BFA', BLUE_ALT = '#A9BAFF', AMBER = '#E8A33D';
   var PIX = '"Jersey 10", monospace';
   var el = function (s) { return root.querySelector(s); };
@@ -161,9 +171,9 @@
     drawRunner(runner ? runner.x : 96, runner ? runner.y : GROUND - 60, state === 'run' ? legFrame : true);
     if (state === 'idle') {
       ctx.textAlign = 'center'; ctx.fillStyle = INK; ctx.font = '32px ' + PIX;
-      ctx.fillText('PRESS SPACE OR TAP TO RUN', W / 2, H / 2 - 16);
+      ctx.fillText(touch ? 'TAP TO RUN' : 'PRESS SPACE OR TAP TO RUN', W / 2, H / 2 - 16);
       ctx.fillStyle = AMBER; ctx.font = '18px ' + PIX;
-      ctx.fillText('LEVEL 06 · BONUS', W / 2, H / 2 + 16);
+      ctx.fillText('LEVEL 07 · BONUS', W / 2, H / 2 + 16);
     }
   }
 
@@ -191,6 +201,7 @@
   window.addEventListener('pointerup', function () { holding = false; });
   el('[data-g-again]').addEventListener('click', function () { start(); canvas.focus({ preventScroll: true }); });
 
+  window.addEventListener('resize', function () { var w = canvas.width; fit(); if (canvas.width !== w) { if (state === 'run') end('RESIZED'); reset(); draw(); } });
   reset();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw); else draw();
   draw();
