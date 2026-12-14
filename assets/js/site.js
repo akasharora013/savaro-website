@@ -274,20 +274,6 @@
   });
 
 
-  /* ---------- Month tabs on results ---------- */
-  var periods = $$('[data-period]');
-  periods.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var key = b.getAttribute('data-period');
-      periods.forEach(function (o) { var on = o === b; o.classList.toggle('is-on', on); o.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      $$('[data-panel]').forEach(function (p) {
-        var show = p.getAttribute('data-panel') === key;
-        p.hidden = !show;
-        if (show) $$('[data-count]', p).forEach(function (el) { el.textContent = parseFloat(el.getAttribute('data-count')).toFixed((el.getAttribute('data-count').split('.')[1] || '').length); });
-      });
-    });
-  });
-
   /* ---------- Gallery filters ---------- */
   $$('[data-filter]').forEach(function (group) {
     var gallery = $('[data-gallery="' + group.getAttribute('data-filter') + '"]');
@@ -322,7 +308,7 @@
     $$('.tile').forEach(function (t) {
       t.setAttribute('tabindex', '0');
       var open = function () {
-        var media = $('img,video', t);
+        var media = $('img,video,.dash', t);
         if (!media) return; // placeholders stay put
         lbBody.innerHTML = '';
         var copy = media.cloneNode(true);
