@@ -380,7 +380,7 @@ form.form.is-sent .form__done{display:grid}
 .lightbox__body .dash__chart{height:300px;background-size:100% 75px}
 
 /* Bento: Made in the lab */
-.gallery.gallery--bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"r1 s1 r2 m1" "r1 d r2 r3" "s2 d s3 r3" "br br br br";grid-auto-rows:auto;align-items:stretch}
+.gallery.gallery--bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"r1 s1 r2 m1" "r1 d r2 r3" "s2 d s3 r3";grid-auto-rows:auto;align-items:stretch}
 .gallery--bento .tile{position:relative;margin:0;min-width:0;display:block}
 .gallery--bento .tile img,.gallery--bento .tile video,.gallery--bento .tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gallery--bento .tile::before{content:"";display:block;padding-top:100%}
@@ -399,7 +399,7 @@ form.form.is-sent .form__done{display:grid}
 .gallery--bento.is-filtered .b-br{grid-column:1/-1}
 .gallery--bento.is-filtered .b-br::before{padding-top:28%}
 @media (max-width:720px){
-  .gallery.gallery--bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"r1 s1" "r1 m1" "s2 d" "s3 d" "r2 r3" "r2 r3" "br br";--bg:var(--space-1)}
+  .gallery.gallery--bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"r1 s1" "r1 m1" "s2 d" "s3 d" "r2 r3" "r2 r3";--bg:var(--space-1)}
   .gallery--bento .b-br::before{padding-top:50%}
   .gallery--bento.is-filtered{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gallery--bento figcaption{font-size:12px;left:4px;bottom:4px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
