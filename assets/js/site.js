@@ -282,6 +282,7 @@
       chip.setAttribute('aria-pressed', chip.classList.contains('is-on') ? 'true' : 'false');
       chip.addEventListener('click', function () {
         var kind = chip.getAttribute('data-kind');
+        gallery.classList.toggle('is-filtered', kind !== 'all');
         $$('.chip', group).forEach(function (c) { var on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         $$('.tile', gallery).forEach(function (t, i) {
           var show = kind === 'all' || t.getAttribute('data-kind') === kind;
